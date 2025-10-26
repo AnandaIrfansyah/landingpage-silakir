@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman - SILAKIR Kota Cirebon</title>
+
+    <!-- CSS Dependencies -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <!-- Loading Bar -->
+    <div class="loading-bar"></div>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="bi bi-chevron-up"></i>
+    </a>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/img/logo/logo-pemkot.png" alt="Logo">
+                <div class="brand-text">
+                    <div class="small">Pemerintah Kota Cirebon</div>
+                    <div class="large">Dinas Perhubungan</div>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="daftar.html">Daftar Uji KIR</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tiket.html">Cek Tiket</a></li>
+                    <li class="nav-item"><a class="nav-link" href="riwayat.html">Riwayat Uji</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section-menu text-center">
+        <div class="container">
+            <h1 class="hero-title">
+                <i class="fas fa-bullhorn me-2"></i>Pengumuman Penting
+            </h1>
+            <p class="hero-subtitle">Informasi terbaru dan pengumuman penting seputar layanan Uji KIR Kota Cirebon</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-4">
+                    <select class="form-select form-select-lg" id="filterKategori">
+                        <option value="">Semua Kategori</option>
+                        <option value="urgent">🚨 Mendesak</option>
+                        <option value="important">⚠️ Penting</option>
+                        <option value="info">💡 Informasi</option>
+                        <option value="update">✨ Pembaruan</option>
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-white border-end-0">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" class="form-control border-start-0" id="searchPengumuman"
+                            placeholder="Cari pengumuman...">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select form-select-lg" id="sortPengumuman">
+                        <option value="terbaru">Terbaru</option>
+                        <option value="terlama">Terlama</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Announcement -->
+    <section class="py-5">
+        <div class="container">
+            <div class="featured-card">
+                <div class="row align-items-center position-relative">
+                    <div class="col-lg-8">
+                        <span class="badge mb-3">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>PENGUMUMAN MENDESAK
+                        </span>
+                        <h2 class="fw-bold mb-3">Perubahan Sistem Pendaftaran Online SILAKIR</h2>
+                        <div class="mb-3 opacity-90">
+                            <i class="bi bi-calendar-event me-2"></i>15 Oktober 2025
+                            <i class="bi bi-person-circle ms-3 me-2"></i>Dinas Perhubungan Kota Cirebon
+                        </div>
+                        <p class="mb-4 fs-5 opacity-90">
+                            Mulai 1 November 2025, sistem pendaftaran online SILAKIR akan menggunakan verifikasi OTP
+                            via SMS untuk meningkatkan keamanan. Pastikan nomor HP Anda aktif!
+                        </p>
+                        <button class="btn btn-light btn-lg px-4" data-bs-toggle="modal"
+                            data-bs-target="#modalFeatured">
+                            <i class="bi bi-arrow-right-circle-fill me-2"></i>Baca Detail Lengkap
+                        </button>
+                    </div>
+                    <div class="col-lg-4 text-center d-none d-lg-block">
+                        <i class="bi bi-phone-vibrate" style="font-size: 150px; opacity: 0.2;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Announcements Grid -->
+    <section class="pb-5">
+        <div class="container">
+            <div class="row g-4" id="announcementContainer">
+                <!-- Announcement Cards -->
+                <div class="col-md-6 col-lg-4" data-kategori="urgent" data-tanggal="2025-10-20">
+                    <div class="announcement-card">
+                        <div class="position-relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=600"
+                                class="announcement-image" alt="Jadwal Libur">
+                            <span class="announcement-badge badge-urgent">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>MENDESAK</span>
+                            </span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold mb-3">Perubahan Jadwal Uji KIR Libur Akhir Tahun</h5>
+                            <div class="text-muted small mb-3">
+                                <i class="far fa-calendar-alt me-2"></i>20 Oktober 2025
+                            </div>
+                            <p class="card-text text-muted mb-4">
+                                Jadwal pelayanan uji KIR akan mengalami perubahan selama libur akhir tahun 2025. Harap
+                                perhatikan jadwal baru.
+                            </p>
+                            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modal1">
+                                <i class="fas fa-eye me-2"></i>Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-kategori="important" data-tanggal="2025-10-18">
+                    <div class="announcement-card">
+                        <div class="position-relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600"
+                                class="announcement-image" alt="Pembayaran">
+                            <span class="announcement-badge badge-important">
+                                <i class="fas fa-star"></i>
+                                <span>PENTING</span>
+                            </span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold mb-3">Pembayaran Retribusi Kini Bisa Online</h5>
+                            <div class="text-muted small mb-3">
+                                <i class="far fa-calendar-alt me-2"></i>18 Oktober 2025
+                            </div>
+                            <p class="card-text text-muted mb-4">
+                                Pembayaran retribusi uji KIR kini dapat dilakukan secara online melalui berbagai metode
+                                pembayaran digital.
+                            </p>
+                            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modal2">
+                                <i class="fas fa-eye me-2"></i>Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-kategori="update" data-tanggal="2025-10-15">
+                    <div class="announcement-card">
+                        <div class="position-relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600"
+                                class="announcement-image" alt="Fasilitas">
+                            <span class="announcement-badge badge-update">
+                                <i class="fas fa-check-circle"></i>
+                                <span>PEMBARUAN</span>
+                            </span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold mb-3">Penambahan Fasilitas Testing Ground Modern</h5>
+                            <div class="text-muted small mb-3">
+                                <i class="far fa-calendar-alt me-2"></i>15 Oktober 2025
+                            </div>
+                            <p class="card-text text-muted mb-4">
+                                Dishub menambah fasilitas testing ground dengan teknologi terkini untuk mempercepat
+                                proses uji KIR.
+                            </p>
+                            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modal3">
+                                <i class="fas fa-eye me-2"></i>Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-kategori="info" data-tanggal="2025-10-12">
+                    <div class="announcement-card">
+                        <div class="position-relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600"
+                                class="announcement-image" alt="Sosialisasi">
+                            <span class="announcement-badge badge-info">
+                                <i class="fas fa-info-circle"></i>
+                                <span>INFORMASI</span>
+                            </span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold mb-3">Sosialisasi Penggunaan SILAKIR untuk Organisasi</h5>
+                            <div class="text-muted small mb-3">
+                                <i class="far fa-calendar-alt me-2"></i>12 Oktober 2025
+                            </div>
+                            <p class="card-text text-muted mb-4">
+                                Dishub mengadakan sosialisasi cara penggunaan sistem SILAKIR untuk organisasi angkutan
+                                dan stakeholder.
+                            </p>
+                            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modal4">
+                                <i class="fas fa-eye me-2"></i>Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-kategori="important" data-tanggal="2025-10-10">
+                    <div class="announcement-card">
+                        <div class="position-relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600"
+                                class="announcement-image" alt="Dokumen">
+                            <span class="announcement-badge badge-important">
+                                <i class="fas fa-star"></i>
+                                <span>PENTING</span>
+                            </span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold mb-3">Persyaratan Dokumen Uji KIR Terbaru</h5>
+                            <div class="text-muted small mb-3">
+                                <i class="far fa-calendar-alt me-2"></i>10 Oktober 2025
+                            </div>
+                            <p class="card-text text-muted mb-4">
+                                Update persyaratan dokumen untuk uji KIR sesuai regulasi terbaru Kemenhub. Pastikan
+                                dokumen Anda lengkap.
+                            </p>
+                            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modal5">
+                                <i class="fas fa-eye me-2"></i>Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4" data-kategori="update" data-tanggal="2025-10-05">
+                    <div class="announcement-card">
+                        <div class="position-relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600"
+                                class="announcement-image" alt="Aplikasi">
+                            <span class="announcement-badge badge-update">
+                                <i class="fas fa-check-circle"></i>
+                                <span>PEMBARUAN</span>
+                            </span>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold mb-3">Aplikasi Mobile SILAKIR Sudah Tersedia</h5>
+                            <div class="text-muted small mb-3">
+                                <i class="far fa-calendar-alt me-2"></i>5 Oktober 2025
+                            </div>
+                            <p class="card-text text-muted mb-4">
+                                Download aplikasi mobile SILAKIR di Play Store dan App Store untuk kemudahan akses di
+                                genggaman Anda.
+                            </p>
+                            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#modal6">
+                                <i class="fas fa-eye me-2"></i>Lihat Detail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state d-none" id="emptyState">
+                <i class="fas fa-inbox fa-4x"></i>
+                <h4 class="text-muted">Tidak ada pengumuman ditemukan</h4>
+                <p class="text-muted">Coba ubah filter atau kata kunci pencarian</p>
+            </div>
+
+            <!-- Pagination -->
+            <nav aria-label="Pagination" class="mt-5">
+                <ul class="pagination pagination-lg justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#"><i class="fas fa-chevron-left"></i></a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#"><i class="fas fa-chevron-right"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Featured Modal -->
+    <div class="modal fade" id="modalFeatured" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white border-0">
+                    <div>
+                        <span class="badge bg-danger mb-2">
+                            <i class="fas fa-exclamation-triangle me-1"></i>MENDESAK
+                        </span>
+                        <h4 class="modal-title fw-bold mb-0">Perubahan Sistem Pendaftaran Online SILAKIR</h4>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="alert alert-warning border-0 mb-4">
+                        <div class="d-flex align-items-center">
+                            <i class="far fa-calendar-check fs-3 me-3"></i>
+                            <div>
+                                <strong>Berlaku mulai:</strong> 1 November 2025<br>
+                                <small class="text-muted">Dipublikasikan: 15 Oktober 2025</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200"
+                        class="img-fluid rounded-3 mb-4" alt="OTP">
+
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-mobile-alt me-2"></i>Perubahan Sistem Keamanan
+                    </h5>
+                    <p class="mb-4">
+                        Dinas Perhubungan Kota Cirebon mengumumkan pembaruan sistem keamanan pada aplikasi SILAKIR
+                        untuk meningkatkan perlindungan data pribadi pemohon dan mencegah penyalahgunaan.
+                    </p>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card border-success">
+                                <div class="card-body">
+                                    <h6 class="text-success fw-bold mb-3">
+                                        <i class="fas fa-plus-circle me-2"></i>Yang Ditambahkan:
+                                    </h6>
+                                    <ul class="mb-0">
+                                        <li class="mb-2">Verifikasi OTP via SMS untuk setiap login</li>
+                                        <li class="mb-2">Upload foto kendaraan dari 3 sudut (wajib)</li>
+                                        <li class="mb-2">Notifikasi otomatis via WhatsApp</li>
+                                        <li class="mb-2">Pembayaran online terintegrasi</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-danger">
+                                <div class="card-body">
+                                    <h6 class="text-danger fw-bold mb-3">
+                                        <i class="fas fa-exclamation-triangle me-2"></i>Yang Harus Dipersiapkan:
+                                    </h6>
+                                    <ul class="mb-0">
+                                        <li class="mb-2">Nomor HP aktif (akan menerima OTP)</li>
+                                        <li class="mb-2">Foto kendaraan (depan, samping, belakang)</li>
+                                        <li class="mb-2">Email aktif untuk konfirmasi</li>
+                                        <li class="mb-2">Metode pembayaran digital</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info border-0">
+                        <h6 class="fw-bold mb-2">
+                            <i class="fas fa-info-circle me-2"></i>Informasi Penting
+                        </h6>
+                        <ul class="mb-0">
+                            <li>Pastikan nomor HP yang didaftarkan aktif dan dapat menerima SMS</li>
+                            <li>Kode OTP berlaku 3 menit setelah dikirim</li>
+                            <li>Foto kendaraan harus jelas dengan resolusi minimal 1024x768 px</li>
+                            <li>Pendaftaran lama akan dimigrasikan otomatis ke sistem baru</li>
+                        </ul>
+                    </div>
+
+                    <h5 class="fw-bold mb-3">
+                        <i class="fas fa-phone-alt me-2"></i>Butuh Bantuan?
+                    </h5>
+                    <p class="mb-2">Hubungi kami untuk informasi lebih lanjut:</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="tel:0231489717" class="btn btn-outline-primary">
+                            <i class="fas fa-phone me-2"></i>(0231) 489717
+                        </a>
+                        <a href="mailto:dishub@cirebonkota.go.id" class="btn btn-outline-primary">
+                            <i class="fas fa-envelope me-2"></i>Email Kami
+                        </a>
+                        <a href="kontak.html" class="btn btn-outline-primary">
+                            <i class="fas fa-map-marker-alt me-2"></i>Kunjungi Kantor
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 bg-light">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <button type="button" class="btn btn-primary">
+                        <i class="fas fa-share-alt me-2"></i>Bagikan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 1: Jadwal Libur -->
+    <div class="modal fade" id="modal1" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <div>
+                        <span class="badge bg-danger mb-2">MENDESAK</span>
+                        <h5 class="modal-title fw-bold mb-0">Perubahan Jadwal Uji KIR Libur Akhir Tahun</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="text-muted mb-4">
+                        <i class="far fa-calendar-alt me-2"></i>20 Oktober 2025
+                        <i class="fas fa-building ms-3 me-2"></i>Dinas Perhubungan
+                    </div>
+
+                    <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800"
+                        class="img-fluid rounded mb-4" alt="Jadwal">
+
+                    <p class="mb-4">
+                        Sehubungan dengan libur akhir tahun 2025, Dinas Perhubungan Kota Cirebon menyampaikan
+                        perubahan jadwal operasional pelayanan uji KIR.
+                    </p>
+
+                    <h6 class="fw-bold mb-3">
+                        <i class="far fa-calendar-check me-2"></i>Jadwal Operasional Desember 2025:
+                    </h6>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Keterangan</th>
+                                    <th>Status Layanan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>23-24 Desember</td>
+                                    <td>Menjelang Natal</td>
+                                    <td><span class="badge bg-warning">Setengah Hari (08.00-12.00)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>25-26 Desember</td>
+                                    <td>Libur Natal</td>
+                                    <td><span class="badge bg-danger">Tutup</span></td>
+                                </tr>
+                                <tr>
+                                    <td>31 Desember</td>
+                                    <td>Menjelang Tahun Baru</td>
+                                    <td><span class="badge bg-warning">Setengah Hari (08.00-12.00)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>1 Januari 2026</td>
+                                    <td>Tahun Baru</td>
+                                    <td><span class="badge bg-danger">Tutup</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Catatan:</strong> Pendaftaran online tetap buka 24/7. Silakan daftar terlebih dahulu
+                        dan pilih jadwal di luar tanggal libur.
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Pembayaran Online -->
+    <div class="modal fade" id="modal2" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <div>
+                        <span class="badge bg-warning mb-2">PENTING</span>
+                        <h5 class="modal-title fw-bold mb-0">Pembayaran Retribusi Kini Bisa Online</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="text-muted mb-4">
+                        <i class="far fa-calendar-alt me-2"></i>18 Oktober 2025
+                    </div>
+
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800"
+                        class="img-fluid rounded mb-4" alt="Payment">
+
+                    <p class="mb-4">
+                        Kabar gembira! Kini pembayaran retribusi uji KIR dapat dilakukan secara online melalui
+                        berbagai metode pembayaran digital yang mudah dan aman.
+                    </p>
+
+                    <h6 class="fw-bold mb-3">
+                        <i class="fas fa-credit-card me-2"></i>Metode Pembayaran yang Tersedia:
+                    </h6>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <i class="fas fa-university text-primary fs-1 mb-2"></i>
+                                    <h6 class="fw-bold">Transfer Bank</h6>
+                                    <small class="text-muted">Scan & Pay</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold mb-3">
+                        <i class="fas fa-list-ul me-2"></i>Tarif Retribusi Uji KIR:
+                    </h6>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Jenis Kendaraan</th>
+                                    <th class="text-end">Tarif</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mobil Penumpang (≤ 8 orang)</td>
+                                    <td class="text-end fw-bold">Rp 100.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Mobil Penumpang (> 8 orang)</td>
+                                    <td class="text-end fw-bold">Rp 150.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Mobil Barang (≤ 3.500 kg)</td>
+                                    <td class="text-end fw-bold">Rp 120.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Mobil Barang (> 3.500 kg)</td>
+                                    <td class="text-end fw-bold">Rp 180.000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle me-2"></i>
+                        <strong>Keuntungan Pembayaran Online:</strong> Lebih cepat, tidak perlu antre, dan bukti
+                        pembayaran langsung terkirim ke email Anda!
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3-6: Placeholder Modals -->
+    <div class="modal fade" id="modal3" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">Penambahan Fasilitas Testing Ground Modern</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p>Detail pengumuman lengkap akan segera ditampilkan...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal4" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">Sosialisasi Penggunaan SILAKIR</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p>Detail pengumuman lengkap akan segera ditampilkan...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal5" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">Persyaratan Dokumen Uji KIR Terbaru</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p>Detail pengumuman lengkap akan segera ditampilkan...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal6" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">Aplikasi Mobile SILAKIR Sudah Tersedia</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p>Detail pengumuman lengkap akan segera ditampilkan...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="assets/img/logo/logo-pemkot.png" alt="Logo Pemerintah"
+                                style="max-height:65px; margin-right:15px;">
+                            <img src="assets/img/logo/dishubpng.png" alt="Logo Dishub"
+                                style="max-height:65px; margin-right:15px;">
+                            <div>
+                                <h5 class="mb-1">SILAKIR</h5>
+                                <p class="mb-0 text-light small">Sistem Layanan Uji Kir Dishub Kota Cirebon</p>
+                            </div>
+                        </div>
+                        <p>Sistem Layanan Uji KIR Kota Cirebon yang dikelola oleh Dinas Perhubungan Kota Cirebon untuk
+                            meningkatkan keselamatan berkendara.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Alamat</h5>
+                    <p class="mb-3">
+                        <i class="bi bi-geo-alt me-2"></i>Jl. Terusan Pemuda No.8, Sunyaragi, Kesambi, Kota Cirebon,
+                        Jawa Barat 45132, Indonesia
+                    </p>
+
+                    <h6 class="mb-2">Kontak</h6>
+                    <p class="mb-2"><i class="bi bi-telephone me-2"></i>(0231) 489717</p>
+                    <p class="mb-3"><i class="bi bi-envelope me-2"></i>dishub@cirebonkota.go.id</p>
+
+                    <h6 class="mb-2">Ikuti Kami</h6>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="row">
+                        <div class="col-6">
+                            <h6 class="mb-3">Tautan Layanan</h6>
+                            <div class="footer-links">
+                                <a href="index.html">Beranda</a>
+                                <a href="daftar.html">Daftar Uji KIR</a>
+                                <a href="tiket.html">Lihat Status</a>
+                                <a href="riwayat.html">Riwayat Uji KIR</a>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <h6 class="mb-3">Informasi Publik</h6>
+                            <div class="footer-links">
+                                <a href="#">Regulasi</a>
+                                <a href="#">FAQ</a>
+                                <a href="#">Pengaduan</a>
+                                <a href="kontak.html">Kontak</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2025 SILAKIR – Dinas Perhubungan Kota Cirebon. Seluruh Hak Cipta Dilindungi.</p>
+                <p class="mt-1 small">Desain dan dikembangkan oleh Valen dan Irfan mahasiswa SI UCIC</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script>
+        // Filter and Search Functionality
+        const filterKategori = document.getElementById('filterKategori');
+        const searchPengumuman = document.getElementById('searchPengumuman');
+        const sortPengumuman = document.getElementById('sortPengumuman');
+        const announcementContainer = document.getElementById('announcementContainer');
+        const emptyState = document.getElementById('emptyState');
+
+        // Filter by Category
+        filterKategori.addEventListener('change', filterAnnouncements);
+
+        // Search Functionality
+        searchPengumuman.addEventListener('input', filterAnnouncements);
+
+        // Sort by Date
+        sortPengumuman.addEventListener('change', function () {
+            const cards = Array.from(announcementContainer.children);
+
+            cards.sort((a, b) => {
+                const dateA = new Date(a.dataset.tanggal);
+                const dateB = new Date(b.dataset.tanggal);
+
+                return this.value === 'terbaru' ? dateB - dateA : dateA - dateB;
+            });
+
+            cards.forEach(card => announcementContainer.appendChild(card));
+        });
+
+        // Filter Announcements Function
+        function filterAnnouncements() {
+            const selectedCategory = filterKategori.value;
+            const searchTerm = searchPengumuman.value.toLowerCase();
+            const cards = document.querySelectorAll('#announcementContainer > div');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const category = card.dataset.kategori;
+                const title = card.querySelector('.card-title').textContent.toLowerCase();
+                const content = card.querySelector('.card-text').textContent.toLowerCase();
+
+                const categoryMatch = selectedCategory === '' || category === selectedCategory;
+                const searchMatch = title.includes(searchTerm) || content.includes(searchTerm);
+
+                if (categoryMatch && searchMatch) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Toggle empty state
+            emptyState.classList.toggle('d-none', visibleCount > 0);
+        }
+    </script>
+</body>
+
+</html>

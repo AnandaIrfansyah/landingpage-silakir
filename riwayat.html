@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Uji KIR - SILAKIR Kota Cirebon</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <div class="loading-bar"></div>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="bi bi-chevron-up"></i>
+    </a>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/img/logo/logo-pemkot.png" alt="Logo">
+                <div class="brand-text">
+                    <div class="small">Pemerintah Kota Cirebon</div>
+                    <div class="large">Dinas Perhubungan</div>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="daftar.html">Daftar Uji KIR</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tiket.html">Cek Tiket</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="riwayat.html">Riwayat Uji</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section-menu text-center">
+        <div class="container">
+            <h1 class="hero-title"><i class="bi bi-clock-history me-2"></i>Riwayat Uji KIR</h1>
+            <p class="hero-subtitle">Masukkan nomor polisi kendaraan untuk melihat riwayat pengujian KIR</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="pb-5 mt-5">
+        <div class="container">
+            <div class="search-card">
+                <h3 class="text-center mb-4"><i class="bi bi-search text-primary me-2"></i>Cari Riwayat Kendaraan</h3>
+
+                <form id="searchForm" class="row g-3">
+                    <div class="col-md-8 mx-auto">
+                        <label for="nopolInput" class="form-label fw-semibold">Nomor Polisi</label>
+                        <input type="text" class="form-control form-control-lg" id="nopolInput"
+                            placeholder="Contoh: E 1234 AB" required>
+                    </div>
+                    <div class="col-md-4 mx-auto d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="bi bi-search me-2"></i>Cari Riwayat
+                        </button>
+                    </div>
+                </form>
+
+                <div class="alert alert-info mt-4 mb-0">
+                    <i class="bi bi-info-circle me-2"></i>
+                    <strong>Info:</strong> Masukkan nomor polisi kendaraan yang sudah terdaftar untuk melihat seluruh
+                    riwayat pengujian KIR.
+                </div>
+            </div>
+
+            <!-- History Result (Hidden by default) -->
+            <div id="historyResult" style="display: none;">
+                <!-- Akan diisi oleh JavaScript -->
+            </div>
+
+            <!-- Empty State (Hidden by default) -->
+            <div id="emptyState" style="display: none;">
+                <div class="text-center py-5">
+                    <i class="bi bi-inbox text-muted" style="font-size: 5rem;"></i>
+                    <h4 class="mt-4 mb-2">Riwayat Tidak Ditemukan</h4>
+                    <p class="text-muted mb-4">Tidak ada riwayat pengujian untuk nomor polisi yang Anda masukkan.</p>
+                    <button class="btn btn-primary" onclick="resetSearch()">
+                        <i class="bi bi-arrow-left me-2"></i>Cari Lagi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="row">
+                <!-- Logo & Deskripsi -->
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="assets/img/logo/logo-pemkot.png" alt="Logo Pemerintah"
+                                style="max-height:65px; margin-right:15px;">
+                            <img src="assets/img/logo/dishubpng.png" alt="Logo Dishub"
+                                style="max-height:65px; margin-right:15px;">
+                            <div>
+                                <h5 class="mb-1">SILAKIR</h5>
+                                <p class="mb-0 text-light small">Sistem Layanan Uji Kir Dishub Kota Cirebon</p>
+                            </div>
+                        </div>
+                        <p>Sistem Layanan Uji KIR Kota Cirebon yang dikelola oleh Dinas Perhubungan Kota Cirebon untuk
+                            meningkatkan keselamatan berkendara.</p>
+                    </div>
+                </div>
+
+                <!-- Alamat & Kontak -->
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Alamat</h5>
+                    <p class="mb-3"><i class="bi bi-geo-alt me-2"></i>Jl. Terusan Pemuda No.8, Sunyaragi, Kesambi, Kota
+                        Cirebon, Jawa Barat 45132, Indonesia</p>
+
+                    <h6 class="mb-2">Kontak</h6>
+                    <p class="mb-2"><i class="bi bi-telephone me-2"></i>(0231) 489717</p>
+                    <p class="mb-3"><i class="bi bi-envelope me-2"></i>dishub@cirebonkota.go.id</p>
+
+                    <h6 class="mb-2">Ikuti Kami</h6>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Tautan Cepat -->
+                <div class="col-lg-4 mb-4">
+                    <div class="row">
+                        <div class="col-6">
+                            <h6 class="mb-3">Tautan Layanan</h6>
+                            <div class="footer-links">
+                                <a href="index.html">Beranda</a>
+                                <a href="daftar.html">Daftar Uji KIR</a>
+                                <a href="tiket.html">Cek Tiket</a>
+                                <a href="riwayat.html">Riwayat Uji KIR</a>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <h6 class="mb-3">Informasi Publik</h6>
+                            <div class="footer-links">
+                                <a href="#">Regulasi</a>
+                                <a href="#">FAQ</a>
+                                <a href="#">Pengaduan</a>
+                                <a href="#">Kontak</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="copyright">
+                <p>&copy; 2025 SILAKIR – Dinas Perhubungan Kota Cirebon. Seluruh Hak Cipta Dilindungi.</p>
+                <p class="mt-1 small">Desain dan dikembangkan oleh Valen dan Irfan mahasiswa SI UCIC</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script>
+        // Dummy data riwayat berdasarkan nopol
+        const historyDatabase = {
+            'E 1234 AB': [
+                {
+                    ticketNo: 'TKT-2025-001234',
+                    testDate: '15 Januari 2025',
+                    status: 'lulus',
+                    expiry: '15 Januari 2026',
+                    officer: 'Ahmad Fauzi, S.T.',
+                    location: 'UPT PKB Kota Cirebon'
+                },
+                {
+                    ticketNo: 'TKT-2024-007532',
+                    testDate: '25 September 2024',
+                    status: 'tidak-lulus',
+                    expiry: '-',
+                    officer: 'Andi Pratama, S.T.',
+                    location: 'UPT PKB Kota Cirebon'
+                },
+                {
+                    ticketNo: 'TKT-2024-003987',
+                    testDate: '20 Februari 2024',
+                    status: 'lulus',
+                    expiry: '20 Februari 2025',
+                    officer: 'Fajar Ramadhan, S.T.',
+                    location: 'UPT PKB Kota Cirebon'
+                },
+                {
+                    ticketNo: 'TKT-2023-008123',
+                    testDate: '18 Januari 2023',
+                    status: 'lulus',
+                    expiry: '18 Januari 2024',
+                    officer: 'Dewi Lestari, S.T.',
+                    location: 'UPT PKB Kota Cirebon'
+                }
+            ],
+            'E 5678 CD': [
+                {
+                    ticketNo: 'TKT-2024-008765',
+                    testDate: '10 November 2024',
+                    status: 'lulus',
+                    expiry: '10 November 2025',
+                    officer: 'Budi Santoso, S.T.',
+                    location: 'UPT PKB Kota Cirebon'
+                },
+                {
+                    ticketNo: 'TKT-2024-005123',
+                    testDate: '03 Mei 2024',
+                    status: 'lulus',
+                    expiry: '03 Mei 2025',
+                    officer: 'Eko Prasetyo, S.T.',
+                    location: 'UPT PKB Kota Cirebon'
+                },
+                {
+                    ticketNo: 'TKT-2023-010234',
+                    testDate: '08 Oktober 2023',
+                    status: 'lulus',
+                    expiry: '08 Oktober 2024',
+                    officer: 'Hendra Wijaya, S.T.',
+                    location: 'UPT PKB Kota Cirebon'
+                }
+            ]
+        };
+
+        // Search Form Handler
+        document.getElementById('searchForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const nopol = document.getElementById('nopolInput').value.trim().toUpperCase();
+
+            if (!nopol) {
+                alert('Mohon masukkan nomor polisi!');
+                return;
+            }
+
+            // Simulate search
+            setTimeout(() => {
+                if (historyDatabase[nopol]) {
+                    showHistoryResult(nopol, historyDatabase[nopol]);
+                } else {
+                    showEmptyState();
+                }
+            }, 800);
+        });
+
+        function showHistoryResult(nopol, historyData) {
+            // Hide search card and empty state
+            document.querySelector('.search-card').style.display = 'none';
+            document.getElementById('emptyState').style.display = 'none';
+
+            // Show history result
+            const resultDiv = document.getElementById('historyResult');
+            resultDiv.style.display = 'block';
+
+            // Generate HTML for all history
+            let historyHTML = '';
+
+            historyData.forEach((item, index) => {
+                const statusClass = item.status === 'lulus' ? 'status-lulus' : 'status-tidak-lulus';
+                const statusText = item.status === 'lulus' ? 'Lulus' : 'Tidak Lulus';
+                const statusIcon = item.status === 'lulus' ? 'check-circle' : 'x-circle';
+
+                historyHTML += `
+                    <div class="col-lg-6 history-item">
+                        <div class="history-card h-100">
+                            <div class="history-header">
+                                <div class="row align-items-center">
+                                    <div class="col-8">
+                                        <h6 class="mb-1"><i class="bi bi-file-earmark-text me-2"></i>Riwayat #${index + 1}</h6>
+                                        <p class="mb-0 opacity-75 small">${item.ticketNo}</p>
+                                    </div>
+                                    <div class="col-4 text-end">
+                                        <span class="status-badge ${statusClass}">
+                                            <i class="bi bi-${statusIcon} me-1"></i>${statusText}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="history-body">
+                                <div class="info-row">
+                                    <span class="info-label">Nomor Tiket:</span>
+                                    <span class="info-value fw-semibold">${item.ticketNo}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Nomor Polisi:</span>
+                                    <span class="info-value fw-bold text-primary">${nopol}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Tanggal Uji:</span>
+                                    <span class="info-value">${item.testDate}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Petugas:</span>
+                                    <span class="info-value">${item.officer}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Lokasi:</span>
+                                    <span class="info-value">${item.location}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Masa Berlaku:</span>
+                                    <span class="info-value fw-bold ${item.status === 'lulus' ? 'text-success' : 'text-danger'}">${item.expiry}</span>
+                                </div>
+
+                                ${item.status === 'lulus' ? `
+                                <div class="alert alert-success mt-3 mb-0 py-2 px-3">
+                                    <small><i class="bi bi-check-circle-fill me-1"></i> Kendaraan memenuhi standar kelaikan</small>
+                                </div>
+                                ` : `
+                                <div class="alert alert-danger mt-3 mb-0 py-2 px-3">
+                                    <small><i class="bi bi-x-circle-fill me-1"></i> Perlu perbaikan dan uji ulang</small>
+                                </div>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Add summary card at the top
+            const summaryHTML = `
+                <div class="card shadow-sm border-0 rounded-4 mt-4 mb-4" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white;">
+                    <div class="card-body p-4">
+                        <h4 class="mb-4"><i class="bi bi-clipboard-data me-2"></i>Ringkasan Riwayat</h4>
+                        <div class="row g-3">
+                            <div class="col-md-4 text-center">
+                                <div class="bg-white bg-opacity-10 rounded-3 p-3">
+                                    <h6 class="mb-2 opacity-90">Nomor Polisi</h6>
+                                    <h3 class="fw-bold mb-0">${nopol}</h3>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="bg-white bg-opacity-10 rounded-3 p-3">
+                                    <h6 class="mb-2 opacity-90">Total Pengujian</h6>
+                                    <h3 class="fw-bold mb-0">${historyData.length}x</h3>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="bg-white bg-opacity-10 rounded-3 p-3">
+                                    <h6 class="mb-2 opacity-90">Pengujian Terakhir</h6>
+                                    <h3 class="fw-bold mb-0" style="font-size: 1.3rem;">${historyData[0].testDate}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button class="btn btn-light btn-lg" onclick="resetSearch()">
+                                <i class="bi bi-arrow-left me-2"></i>Cari Kendaraan Lain
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4">
+            `;
+
+            resultDiv.innerHTML = summaryHTML + historyHTML + '</div>';
+
+            // Scroll to result
+            setTimeout(() => {
+                resultDiv.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }, 100);
+        }
+
+        function showEmptyState() {
+            document.querySelector('.search-card').style.display = 'none';
+            document.getElementById('historyResult').style.display = 'none';
+            document.getElementById('emptyState').style.display = 'block';
+
+            setTimeout(() => {
+                document.getElementById('emptyState').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }, 100);
+        }
+
+        function resetSearch() {
+            document.querySelector('.search-card').style.display = 'block';
+            document.getElementById('historyResult').style.display = 'none';
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('searchForm').reset();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>

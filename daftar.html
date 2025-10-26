@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Uji KIR - SILAKIR Kota Cirebon</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <!-- Loading Bar -->
+    <div class="loading-bar"></div>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="bi bi-chevron-up"></i>
+    </a>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/img/logo/logo-pemkot.png" alt="Logo">
+                <div class="brand-text">
+                    <div class="small">Pemerintah Kota Cirebon</div>
+                    <div class="large">Dinas Perhubungan</div>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="daftar.html">Daftar Uji KIR</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tiket.html">Cek Tiket</a></li>
+                    <li class="nav-item"><a class="nav-link" href="riwayat.html">Riwayat Uji</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section-menu text-center">
+        <div class="container">
+            <h1 class="hero-title"><i class="bi bi-file-text me-2 "></i>Formulir Pendaftaran Uji KIR</h1>
+            <p class="hero-subtitle">Isi data kendaraan Anda untuk mendapatkan jadwal uji KIR secara otomatis.</p>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="form-card">
+                <h3 class="text-center mb-4"><i class="bi bi-clipboard-check text-primary me-2"></i>Data Pendaftaran
+                    Kendaraan</h3>
+    
+                <form id="registrationForm">
+                    <!-- Data Pemilik -->
+                    <div class="section-title-menu">
+                        <i class="bi bi-person-circle"></i>
+                        <span>Data Pemilik</span>
+                    </div>
+    
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="namaPemilik" class="form-label">Nama Pemilik <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="namaPemilik" placeholder="Masukkan nama lengkap"
+                                required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="nik" class="form-label">Nomor Induk Kependudukan (NIK) <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="nik" placeholder="16 digit NIK" maxlength="16"
+                                required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email Aktif <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" placeholder="contoh@email.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="nomorHp" class="form-label">Nomor HP <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="nomorHp" placeholder="08xx-xxxx-xxxx" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="alamat" class="form-label">Alamat Lengkap <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="alamat" rows="4"
+                                placeholder="Masukkan alamat lengkap sesuai KTP" required></textarea>
+                        </div>
+                    </div>
+    
+                    <hr class="section-divider">
+    
+                    <!-- Data Kendaraan -->
+                    <div class="section-title-menu">
+                        <i class="bi bi-truck"></i>
+                        <span>Data Kendaraan</span>
+                    </div>
+    
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="nomorPolisi" class="form-label">Nomor Polisi <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="nomorPolisi" placeholder="Contoh: E 1234 AB"
+                                required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="nomorRangka" class="form-label">Nomor Rangka <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="nomorRangka" placeholder="Nomor rangka kendaraan"
+                                required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="nomorMesin" class="form-label">Nomor Mesin <span
+                                    class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="nomorMesin" placeholder="Nomor mesin kendaraan"
+                                required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="jenisKendaraan" class="form-label">Jenis Kendaraan <span
+                                    class="text-danger">*</span></label>
+                            <select class="form-select" id="jenisKendaraan" required>
+                                <option value="" selected disabled>Pilih jenis kendaraan</option>
+                                <option value="mobil-penumpang">Mobil Penumpang</option>
+                                <option value="truk">Truk</option>
+                                <option value="bus">Bus</option>
+                                <option value="pick-up">Pick-Up</option>
+                                <option value="angkutan-umum">Angkutan Umum</option>
+                                <option value="lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="tahunPembuatan" class="form-label">Tahun Pembuatan <span
+                                    class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="tahunPembuatan" placeholder="Contoh: 2020"
+                                min="1980" max="2025" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="dokumenSTNK" class="form-label">Upload Dokumen STNK <span
+                                    class="text-danger">*</span></label>
+                            <input type="file" class="form-control" id="dokumenSTNK" accept=".pdf,.jpg,.jpeg,.png" required>
+                            <small class="text-muted">Format: PDF, JPG, PNG (Max 2MB)</small>
+                        </div>
+                        <div class="col-12">
+                            <label for="fotoKendaraan" class="form-label">Upload Foto Kendaraan <span
+                                    class="text-danger">*</span></label>
+                            <input type="file" class="form-control" id="fotoKendaraan" accept=".jpg,.jpeg,.png" required>
+                            <small class="text-muted">Format: JPG, PNG (Max 2MB)</small>
+                        </div>
+                    </div>
+    
+                    <hr class="section-divider">
+    
+                    <!-- Persetujuan -->
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input ms-1" type="checkbox" id="persetujuan" required>
+                            <label class="form-check-label" for="persetujuan">
+                                Saya menyatakan bahwa data yang saya isi benar dan dapat dipertanggung jawabkan.
+                            </label>
+                        </div>
+                    </div>
+    
+                    <!-- Buttons -->
+                    <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
+                        <button type="button" class="btn btn-outline-secondary" onclick="previewData()">
+                            <i class="bi bi-eye me-2"></i>Preview Data
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-send me-2"></i>Kirim Pendaftaran
+                        </button>
+                        <button type="reset" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-clockwise me-2"></i>Bersihkan Formulir
+                        </button>
+                    </div>
+                </form>
+            </div>
+    
+            <!-- Alert -->
+            <div class="alert alert-warning mt-4" role="alert">
+                <i class="bi bi-info-circle me-2"></i>
+                <strong>Catatan Penting:</strong> Pastikan semua data dan dokumen yang Anda unggah valid.
+                Jadwal uji akan dikirim ke email dalam 1-2 hari kerja setelah verifikasi dokumen.
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Cards Section -->
+    <section class="info-section">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Tahapan Uji KIR -->
+                <div class="col-lg-4">
+                    <div class="info-card">
+                        <div class="info-card-icon">
+                            <i class="bi bi-list-check"></i>
+                        </div>
+                        <h5>Tahapan Uji KIR</h5>
+                        <ul>
+                            <li><i class="bi bi-check-circle-fill"></i>Pendaftaran online melalui SILAKIR</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Verifikasi dokumen oleh petugas (1-2 hari kerja)
+                            </li>
+                            <li><i class="bi bi-check-circle-fill"></i>Penerimaan jadwal via email</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Pemeriksaan kendaraan di lokasi</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Pengumuman hasil uji</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Penerbitan sertifikat (jika lulus)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Persyaratan Dokumen -->
+                <div class="col-lg-4">
+                    <div class="info-card">
+                        <div class="info-card-icon">
+                            <i class="bi bi-file-earmark-text"></i>
+                        </div>
+                        <h5>Persyaratan Dokumen</h5>
+                        <ul>
+                            <li><i class="bi bi-check-circle-fill"></i>KTP pemilik kendaraan (asli & fotokopi)</li>
+                            <li><i class="bi bi-check-circle-fill"></i>STNK asli dan fotokopi</li>
+                            <li><i class="bi bi-check-circle-fill"></i>BPKB asli dan fotokopi</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Sertifikat uji sebelumnya (bila ada)</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Kendaraan dalam kondisi layak jalan</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Bukti pembayaran retribusi</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Waktu & Biaya -->
+                <div class="col-lg-4">
+                    <div class="info-card">
+                        <div class="info-card-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <h5>Waktu & Biaya</h5>
+                        <ul>
+                            <li><i class="bi bi-check-circle-fill"></i>Estimasi pemeriksaan: 30-45 menit per kendaraan
+                            </li>
+                            <li><i class="bi bi-check-circle-fill"></i>Masa berlaku hasil uji: 6 bulan</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Jam operasional: Senin-Jumat, 08:00-15:00 WIB
+                            </li>
+                        </ul>
+                        <div class="price-tag">
+                            <span class="price">Rp 150.000</span>
+                            <span class="price-label">Retribusi Uji KIR</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Download Guide Button -->
+            <div class="text-center mt-4">
+                <button class="btn btn-download" onclick="downloadGuide()">
+                    <i class="bi bi-download me-2"></i>Unduh Panduan Pendaftaran (PDF)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="faq-title">
+                <h2>Pertanyaan Yang Sering Diajukan (FAQ)</h2>
+                <p>Temukan jawaban atas pertanyaan umum seputar pendaftaran Uji KIR</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq1">
+                                    <i class="bi bi-question-circle me-2"></i>Apa itu Uji KIR?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Uji KIR (Kelayakan Kendaraan di Jalan Raya) adalah pemeriksaan teknis berkala
+                                    terhadap kendaraan bermotor untuk memastikan kondisi kendaraan layak beroperasi di
+                                    jalan raya. Uji KIR wajib dilakukan setiap 6 bulan sekali untuk kendaraan umum,
+                                    angkutan barang, dan kendaraan tertentu guna menjaga keselamatan berkendara dan
+                                    mengurangi risiko kecelakaan akibat kerusakan teknis.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq2">
+                                    <i class="bi bi-question-circle me-2"></i>Bagaimana cara cek jadwal setelah
+                                    mendaftar?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Setelah mendaftar, jadwal uji KIR akan dikirim melalui email yang Anda daftarkan
+                                    dalam waktu 1-2 hari kerja. Anda juga dapat mengecek status dan jadwal melalui menu
+                                    <strong>"Lihat Status"</strong> di website SILAKIR dengan memasukkan nomor polisi
+                                    kendaraan dan email yang terdaftar. Pastikan email yang Anda daftarkan aktif dan cek
+                                    folder spam jika tidak menemukan email konfirmasi.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq3">
+                                    <i class="bi bi-question-circle me-2"></i>Apa yang harus dilakukan jika gagal unggah
+                                    dokumen?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Jika Anda mengalami kegagalan saat mengunggah dokumen, pastikan: <br>
+                                    <strong>1.</strong> Format file sesuai (PDF, JPG, atau PNG untuk STNK; JPG atau PNG
+                                    untuk foto kendaraan) <br>
+                                    <strong>2.</strong> Ukuran file tidak melebihi 2MB <br>
+                                    <strong>3.</strong> Koneksi internet Anda stabil <br>
+                                    <strong>4.</strong> Browser yang Anda gunakan sudah terupdate <br>
+                                    Jika masalah berlanjut, hubungi layanan bantuan kami di (0231) 489717 atau email
+                                    dishub@cirebonkota.go.id.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq4">
+                                    <i class="bi bi-question-circle me-2"></i>Berapa lama masa berlaku sertifikat Uji
+                                    KIR?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Sertifikat Uji KIR berlaku selama 6 (enam) bulan sejak tanggal diterbitkan. Setelah
+                                    masa berlaku habis, Anda wajib melakukan uji KIR ulang. Kami akan mengirimkan
+                                    notifikasi pengingat melalui email 2 minggu sebelum masa berlaku sertifikat Anda
+                                    habis.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq5">
+                                    <i class="bi bi-question-circle me-2"></i>Apakah bisa reschedule jadwal uji KIR?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Ya, Anda dapat mengajukan perubahan jadwal (reschedule) dengan menghubungi layanan
+                                    kami minimal 2 hari sebelum jadwal yang telah ditentukan. Reschedule hanya dapat
+                                    dilakukan maksimal 2 kali. Untuk mengajukan reschedule, hubungi kami melalui telepon
+                                    (0231) 489717 atau email dishub@cirebonkota.go.id dengan menyertakan nomor polisi
+                                    dan alasan perubahan jadwal.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq6">
+                                    <i class="bi bi-question-circle me-2"></i>Apa saja yang diperiksa saat Uji KIR?
+                                </button>
+                            </h2>
+                            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Pemeriksaan Uji KIR meliputi: <br>
+                                    • Sistem rem (rem utama dan rem parkir) <br>
+                                    • Sistem kemudi dan roda <br>
+                                    • Lampu-lampu kendaraan <br>
+                                    • Kondisi ban dan velg <br>
+                                    • Emisi gas buang <br>
+                                    • Klakson dan spion <br>
+                                    • Kondisi rangka dan body kendaraan <br>
+                                    • Sistem suspensi <br>
+                                    Pastikan kendaraan Anda dalam kondisi prima sebelum datang untuk uji KIR.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Preview Data -->
+    <div class="modal fade" id="previewModal" tabindex="-1" aria-labelledby="previewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="previewModalLabel">
+                        <i class="bi bi-eye text-primary me-2"></i>Preview Data Pendaftaran
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Silakan periksa kembali data Anda sebelum mengirim pendaftaran.
+                    </div>
+
+                    <div class="preview-section">
+                        <h6><i class="bi bi-person-circle me-2"></i>Data Pemilik</h6>
+                        <div class="preview-item">
+                            <span class="preview-label">Nama Pemilik:</span>
+                            <span class="preview-value" id="previewNama">-</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">NIK:</span>
+                            <span class="preview-value" id="previewNIK">-</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Email:</span>
+                            <span class="preview-value" id="previewEmail">-</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Nomor HP:</span>
+                            <span class="preview-value" id="previewHP">-</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Alamat:</span>
+                            <span class="preview-value" id="previewAlamat">-</span>
+                        </div>
+                    </div>
+
+                    <div class="preview-section">
+                        <h6><i class="bi bi-truck me-2"></i>Data Kendaraan</h6>
+                        <div class="preview-item">
+                            <span class="preview-label">Nomor Polisi:</span>
+                            <span class="preview-value" id="previewNopol">-</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Nomor Rangka:</span>
+                            <span class="preview-value" id="previewRangka">-</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Nomor Mesin:</span>
+                            <span class="preview-value" id="previewMesin">-</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Jenis Kendaraan:</span>
+                            <span class="preview-value" id="previewJenis">-</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Tahun Pembuatan:</span>
+                            <span class="preview-value" id="previewTahun">-</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Dokumen STNK:</span>
+                            <span class="preview-value" id="previewSTNK">-</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-label">Foto Kendaraan:</span>
+                            <span class="preview-value" id="previewFoto">-</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-pencil me-2"></i>Edit Data
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="submitFormFromPreview()">
+                        <i class="bi bi-send me-2"></i>Lanjut Kirim
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center p-5">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
+                    <h3 class="mt-4 mb-3">Pendaftaran Berhasil!</h3>
+                    <p class="mb-4">Data kendaraan Anda telah berhasil didaftarkan.
+                        Tiket antrean dan jadwal uji akan dikirim ke email Anda dalam 1-2 hari kerja.</p>
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <a href="status.html" class="btn btn-primary">
+                            <i class="bi bi-eye me-2"></i>Lihat Status & Riwayat
+                        </a>
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                            <i class="bi bi-x-lg me-2"></i>Tutup
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="row">
+                <!-- Logo & Deskripsi -->
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="assets/img/logo/logo-pemkot.png" alt="Logo Pemerintah"
+                                style="max-height:65px; margin-right:15px;">
+                            <img src="assets/img/logo/dishubpng.png" alt="Logo Dishub"
+                                style="max-height:65px; margin-right:15px;">
+                            <div>
+                                <h5 class="mb-1">SILAKIR</h5>
+                                <p class="mb-0 text-light small">Sistem Layanan Uji Kir Dishub Kota Cirebon</p>
+                            </div>
+                        </div>
+                        <p>Sistem Layanan Uji KIR Kota Cirebon yang dikelola oleh Dinas Perhubungan Kota Cirebon untuk
+                            meningkatkan keselamatan berkendara.</p>
+                    </div>
+                </div>
+
+                <!-- Alamat & Kontak -->
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Alamat</h5>
+                    <p class="mb-3"><i class="bi bi-geo-alt me-2"></i>Jl. Terusan Pemuda No.8, Sunyaragi, Kesambi, Kota
+                        Cirebon, Jawa Barat 45132, Indonesia</p>
+
+                    <h6 class="mb-2">Kontak</h6>
+                    <p class="mb-2"><i class="bi bi-telephone me-2"></i>(0231) 489717</p>
+                    <p class="mb-3"><i class="bi bi-envelope me-2"></i>dishub@cirebonkota.go.id</p>
+
+                    <h6 class="mb-2">Ikuti Kami</h6>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Tautan Cepat -->
+                <div class="col-lg-4 mb-4">
+                    <div class="row">
+                        <div class="col-6">
+                            <h6 class="mb-3">Tautan Layanan</h6>
+                            <div class="footer-links">
+                                <a href="index.html">Beranda</a>
+                                <a href="daftar.html">Daftar Uji KIR</a>
+                                <a href="status.html">Lihat Status</a>
+                                <a href="riwayat.html">Riwayat Uji KIR</a>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <h6 class="mb-3">Informasi Publik</h6>
+                            <div class="footer-links">
+                                <a href="#">Regulasi</a>
+                                <a href="#">FAQ</a>
+                                <a href="#">Pengaduan</a>
+                                <a href="#">Kontak</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="copyright">
+                <p>&copy; 2025 SILAKIR – Dinas Perhubungan Kota Cirebon. Seluruh Hak Cipta Dilindungi.</p>
+                <p class="mt-1 small">Desain dan dikembangkan oleh Valen dan Irfan mahasiswa SI UCIC</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script>
+        // Preview Data Function
+        function previewData() {
+            const form = document.getElementById('registrationForm');
+
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            // Get form values
+            document.getElementById('previewNama').textContent = document.getElementById('namaPemilik').value;
+            document.getElementById('previewNIK').textContent = document.getElementById('nik').value;
+            document.getElementById('previewEmail').textContent = document.getElementById('email').value;
+            document.getElementById('previewHP').textContent = document.getElementById('nomorHp').value;
+            document.getElementById('previewAlamat').textContent = document.getElementById('alamat').value;
+            document.getElementById('previewNopol').textContent = document.getElementById('nomorPolisi').value;
+            document.getElementById('previewRangka').textContent = document.getElementById('nomorRangka').value;
+            document.getElementById('previewMesin').textContent = document.getElementById('nomorMesin').value;
+
+            const jenisKendaraan = document.getElementById('jenisKendaraan');
+            document.getElementById('previewJenis').textContent = jenisKendaraan.options[jenisKendaraan.selectedIndex].text;
+
+            document.getElementById('previewTahun').textContent = document.getElementById('tahunPembuatan').value;
+
+            const stnkFile = document.getElementById('dokumenSTNK').files[0];
+            document.getElementById('previewSTNK').textContent = stnkFile ? stnkFile.name : '-';
+
+            const fotoFile = document.getElementById('fotoKendaraan').files[0];
+            document.getElementById('previewFoto').textContent = fotoFile ? fotoFile.name : '-';
+
+            // Show modal
+            const previewModal = new bootstrap.Modal(document.getElementById('previewModal'));
+            previewModal.show();
+        }
+
+        // Submit from preview
+        function submitFormFromPreview() {
+            const previewModal = bootstrap.Modal.getInstance(document.getElementById('previewModal'));
+            previewModal.hide();
+
+            setTimeout(() => {
+                const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+                successModal.show();
+                document.getElementById('registrationForm').reset();
+            }, 500);
+        }
+
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            if (this.checkValidity()) {
+                const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+                successModal.show();
+                this.reset();
+            } else {
+                this.reportValidity();
+            }
+        });
+
+        // File input validation
+        document.getElementById('dokumenSTNK').addEventListener('change', function (e) {
+            validateFileUpload(e.target, 2);
+        });
+
+        document.getElementById('fotoKendaraan').addEventListener('change', function (e) {
+            validateFileUpload(e.target, 2);
+        });
+
+        function validateFileUpload(input, maxSizeMB) {
+            const file = input.files[0];
+            if (file) {
+                const fileSizeMB = file.size / (1024 * 1024);
+                if (fileSizeMB > maxSizeMB) {
+                    alert(`Ukuran file terlalu besar! Maksimal ${maxSizeMB}MB. File Anda: ${fileSizeMB.toFixed(2)}MB`);
+                    input.value = '';
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // NIK validation (16 digits)
+        document.getElementById('nik').addEventListener('input', function (e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            if (this.value.length > 16) {
+                this.value = this.value.slice(0, 16);
+            }
+        });
+
+        // Phone number validation
+        document.getElementById('nomorHp').addEventListener('input', function (e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

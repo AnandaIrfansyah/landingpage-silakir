@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILAKIR - Sistem Layanan Uji KIR Kota Cirebon</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <!-- Loading Bar -->
+    <div class="loading-bar"></div>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="bi bi-chevron-up"></i>
+    </a>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="assets/img/logo/logo-pemkot.png" alt="Logo">
+                <div class="brand-text">
+                    <div class="small">Pemerintah Kota Cirebon</div>
+                    <div class="large">Dinas Perhubungan</div>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="daftar.html">Daftar Uji KIR</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tiket.html">Cek Tiket</a></li>
+                    <li class="nav-item"><a class="nav-link" href="riwayat.html">Riwayat Uji</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-9 hero-content text-center">
+                    <h1 class="hero-title">SILAKIR</h1>
+                    <h2 class="hero-subtitle">Sistem Layanan Uji KIR Kota Cirebon</h2>
+                    <p class="hero-description">Layanan pendaftaran, jadwal, dan hasil uji KIR kendaraan bermotor di
+                        Kota Cirebon secara online, cepat, dan mudah.</p>
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <a href="#" class="btn btn-hero btn-primary-hero">Daftar Uji KIR Sekarang</a>
+                        <a href="#" class="btn btn-hero btn-outline-hero">Lihat Status & Riwayat</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h2>Tentang Layanan Uji KIR</h2>
+                    <p>Uji KIR (Kelayakan Jalan) adalah pemeriksaan berkala terhadap kendaraan bermotor untuk memastikan
+                        keselamatan dan kelayakan kendaraan di jalan raya. Layanan ini bertujuan untuk mengurangi angka
+                        kecelakaan lalu lintas akibat kerusakan kendaraan.</p>
+                    <h5>Manfaat Uji KIR:</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle-fill"></i>Meningkatkan keselamatan berkendara</li>
+                        <li><i class="bi bi-check-circle-fill"></i>Memastikan kelayakan kendaraan</li>
+                        <li><i class="bi bi-check-circle-fill"></i>Mengurangi polusi udara</li>
+                        <li><i class="bi bi-check-circle-fill"></i>Mematuhi peraturan lalu lintas</li>
+                    </ul>
+                    <button class="btn btn-about">Selengkapnya</button>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800" alt="Uji KIR"
+                        class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Layanan Utama SILAKIR</h2>
+                <p>Berbagai layanan yang dapat Anda akses melalui sistem SILAKIR</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-file-text"></i>
+                        </div>
+                        <h5>Pendaftaran Uji KIR</h5>
+                        <p>Daftarkan kendaraan Anda secara online dan dapatkan jadwal otomatis</p>
+                        <button class="btn btn-feature">Daftar Sekarang</button>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-search"></i>
+                        </div>
+                        <h5>Lihat Status & Riwayat</h5>
+                        <p>Pantau status pengujian dan hasil kendaraan Anda secara realtime</p>
+                        <button class="btn btn-feature">Cek Status</button>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-printer"></i>
+                        </div>
+                        <h5>Cetak Tiket & Sertifikat</h5>
+                        <p>Unduh tiket antrean atau sertifikat hasil uji dengan mudah</p>
+                        <button class="btn btn-feature">Unduh Dokumen</button>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <h5>Lokasi & Jadwal Uji</h5>
+                        <p>Informasi tempat dan jadwal layanan uji KIR lengkap</p>
+                        <button class="btn btn-feature">Lihat Jadwal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row text-center">
+    
+                <!-- Kendaraan Diuji -->
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-car"></i>
+                        </div>
+                        <div class="stat-number-wrapper">
+                            <span class="stat-number" data-target="5200">5200</span>
+                            <span class="stat-suffix">+</span>
+                        </div>
+                        <div class="stat-label">Kendaraan Diuji</div>
+                    </div>
+                </div>
+    
+                <!-- Jadwal per Minggu -->
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-calendar-week"></i>
+                        </div>
+                        <div class="stat-number-wrapper">
+                            <span class="stat-number" data-target="20">20</span>
+                            <span class="stat-suffix">+</span>
+                        </div>
+                        <div class="stat-label">Jadwal per Minggu</div>
+                    </div>
+                </div>
+    
+                <!-- Lokasi Resmi -->
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="stat-number-wrapper">
+                            <span class="stat-number" data-target="1">1</span>
+                        </div>
+                        <div class="stat-label">Lokasi Resmi</div>
+                    </div>
+                </div>
+    
+                <!-- Kepuasan Layanan -->
+                <div class="col-md-3 col-6 mb-4">
+                    <div class="stat-item">
+                        <div class="stat-icon-wrapper">
+                            <i class="fa-solid fa-face-smile"></i>
+                        </div>
+                        <div class="stat-number-wrapper">
+                            <span class="stat-number" data-target="100">100</span>
+                            <span class="stat-suffix">%</span>
+                        </div>
+                        <div class="stat-label">Kepuasan Layanan</div>
+                    </div>
+                </div>
+    
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Procedure Section -->
+    <section class="section procedure-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Langkah-langkah Uji KIR</h2>
+                <p>Prosedur lengkap untuk melakukan uji KIR kendaraan Anda</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="procedure-item">
+                        <div class="procedure-number">1</div>
+                        <div>
+                            <h5>Isi formulir pendaftaran online</h5>
+                            <p>Isi data kendaraan dan pemilik melalui sistem SILAKIR</p>
+                        </div>
+                    </div>
+                    <div class="procedure-item">
+                        <div class="procedure-number">2</div>
+                        <div>
+                            <h5>Terima tiket & jadwal via email</h5>
+                            <p>Jadwal uji akan dikirimkan melalui email yang terdaftar</p>
+                        </div>
+                    </div>
+                    <div class="procedure-item">
+                        <div class="procedure-number">3</div>
+                        <div>
+                            <h5>Datang sesuai jadwal</h5>
+                            <p>Datang ke lokasi uji dengan membawa dokumen yang diperlukan</p>
+                        </div>
+                    </div>
+                    <div class="procedure-item">
+                        <div class="procedure-number">4</div>
+                        <div>
+                            <h5>Kendaraan diuji oleh petugas</h5>
+                            <p>Petugas akan memeriksa kondisi kendaraan secara menyeluruh</p>
+                        </div>
+                    </div>
+                    <div class="procedure-item">
+                        <div class="procedure-number">5</div>
+                        <div>
+                            <h5>Hasil uji diumumkan</h5>
+                            <p>Hasil uji dapat dilihat melalui sistem SILAKIR</p>
+                        </div>
+                    </div>
+                    <div class="procedure-item">
+                        <div class="procedure-number">6</div>
+                        <div>
+                            <h5>Unduh sertifikat KIR</h5>
+                            <p>Sertifikat KIR dapat diunduh jika kendaraan dinyatakan lulus</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pengumuman & Informasi Terbaru</h2>
+                <p>Update terbaru seputar layanan Uji KIR di Kota Cirebon</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500" class="news-image"
+                            alt="Pengumuman 1">
+                        <div class="card-body">
+                            <h5>Perubahan Jadwal Uji KIR Libur Nasional</h5>
+                            <p>Informasi perubahan jadwal uji KIR selama periode libur nasional bulan depan.</p>
+                            <button class="btn btn-news">Baca Selengkapnya</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=500" class="news-image"
+                            alt="Pengumuman 2">
+                        <div class="card-body">
+                            <h5>Penambahan Fasilitas Uji KIR</h5>
+                            <p>Dishub Kota Cirebon menambah fasilitas uji KIR untuk meningkatkan pelayanan.</p>
+                            <button class="btn btn-news">Baca Selengkapnya</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=500" class="news-image"
+                            alt="Pengumuman 3">
+                        <div class="card-body">
+                            <h5>Sosialisasi Sistem SILAKIR</h5>
+                            <p>Jadwal sosialisasi penggunaan sistem SILAKIR untuk masyarakat umum.</p>
+                            <button class="btn btn-news">Baca Selengkapnya</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a class="btn btn-about" href="pengumuman.html">Lihat Semua Pengumuman</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="row">
+                <!-- Logo & Deskripsi -->
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="assets/img/logo/logo-pemkot.png" alt="Logo Pemerintah"
+                                style="max-height:65px; margin-right:15px;">
+                            <img src="assets/img/logo/dishubpng.png" alt="Logo Dishub"
+                                style="max-height:65px; margin-right:15px;">
+                            <div>
+                                <h5 class="mb-1">SILAKIR</h5>
+                                <p class="mb-0 text-light small">Sistem Layanan Uji Kir Dishub Kota Cirebon</p>
+                            </div>
+                        </div>
+                        <p>Sistem Layanan Uji KIR Kota Cirebon yang dikelola oleh Dinas Perhubungan Kota Cirebon untuk
+                            meningkatkan keselamatan berkendara.</p>
+                    </div>
+                </div>
+
+                <!-- Alamat & Kontak -->
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Alamat</h5>
+                    <p class="mb-3"><i class="bi bi-geo-alt me-2"></i>Jl. Terusan Pemuda No.8, Sunyaragi, Kesambi, Kota
+                        Cirebon, Jawa Barat 45132, Indonesia</p>
+
+                    <h6 class="mb-2">Kontak</h6>
+                    <p class="mb-2"><i class="bi bi-telephone me-2"></i>(0231) 489717</p>
+                    <p class="mb-3"><i class="bi bi-envelope me-2"></i>dishub@cirebonkota.go.id</p>
+
+                    <h6 class="mb-2">Ikuti Kami</h6>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Tautan Cepat -->
+                <div class="col-lg-4 mb-4">
+                    <div class="row">
+                        <div class="col-6">
+                            <h6 class="mb-3">Tautan Layanan</h6>
+                            <div class="footer-links">
+                                <a href="#">Beranda</a>
+                                <a href="#">Daftar Uji KIR</a>
+                                <a href="#">Lihat Status</a>
+                                <a href="#">Riwayat Uji KIR</a>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <h6 class="mb-3">Informasi Publik</h6>
+                            <div class="footer-links">
+                                <a href="#">Regulasi</a>
+                                <a href="#">FAQ</a>
+                                <a href="#">Pengaduan</a>
+                                <a href="#">Kontak</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="copyright">
+                <p>&copy; 2025 SILALIN – Dinas Perhubungan Kota Cirebon. Seluruh Hak Cipta Dilindungi.</p>
+                <p class="mt-1 small">Desain dan dikembangkan oleh Valen dan Irfan mahasiswa SI UCIC</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
